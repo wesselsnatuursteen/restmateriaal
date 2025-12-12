@@ -43,20 +43,28 @@
 
 <script src="inventory.js"></script>
 <script>
+document.addEventListener("DOMContentLoaded", () => {
 
-    function renderTable() {
-        const tbody = document.getElementById("tableBody");
-        tbody.innerHTML = "";
+function renderTable() {
+    const tbody = document.getElementById("tableBody");
+    tbody.innerHTML = "";
 
-        inventory.forEach(item => {
-            const row = document.createElement("tr");
-            row.innerHTML = `
-                <td>${item.ID}</td>
-                <td>${item.Type}</td>
-                <td>${item.Kleur}</td>
-                <td>${item.Dikte_mm}</td>
-                <td>${item.Afmetingen}</td>
-                <td>${item.Hoeveelheid}</td>
-                <td>${item.Locatie}</td>
-            `;
-            tbody.append
+    inventory.forEach(item => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${item.ID}</td>
+            <td>${item.Type}</td>
+            <td>${item.Kleur}</td>
+            <td>${item.Dikte_mm}</td>
+            <td>${item.Afmetingen}</td>
+            <td>${item.Hoeveelheid}</td>
+            <td>${item.Locatie}</td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+renderTable();
+
+});
+</script>
