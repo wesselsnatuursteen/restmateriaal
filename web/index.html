@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Restmateriaal overzicht</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+        }
+        th {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Restmateriaal</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Kleur</th>
+            <th>Dikte (mm)</th>
+            <th>Afmetingen</th>
+            <th>Hoeveelheid</th>
+            <th>Locatie</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody">
+    </tbody>
+</table>
+
+<script src="inventory.js"></script>
+<script>
+    function renderTable() {
+        const tbody = document.getElementById("tableBody");
+        tbody.innerHTML = "";
+
+        inventory.forEach(item => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${item.ID}</td>
+                <td>${item.Type}</td>
+                <td>${item.Kleur}</td>
+                <td>${item.Dikte_mm}</td>
+                <td>${item.Afmetingen}</td>
+                <td>${item.Hoeveelheid}</td>
+                <td>${item.Locatie}</td>
+            `;
+            tbody.append
